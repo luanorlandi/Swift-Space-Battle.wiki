@@ -1,5 +1,7 @@
 This page will explain some concepts in the field of analytical geometry, and also how these concepts was structured in the code.
 
+The focus here will be the movement of an object in the screen.
+
 # Vector
 
 A vector indicates where a point is the space, in a reference to the origin (0, 0). As the game is 2D, it will have the x and y coordinates.

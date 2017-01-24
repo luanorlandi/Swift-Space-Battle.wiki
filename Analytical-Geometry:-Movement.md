@@ -51,7 +51,7 @@ position:sum(speed) -- position is now (3, -1)
 speed:sum(acceleration) -- speed is now (1, 1)
 ```
 
-## Norm and normalization
+## Norm
 
 Norm assigns a strictly positive length or size to a given vector. Norm is calculated with the following formula:
 
@@ -66,6 +66,8 @@ end
 ```
 
 Note that the square root is calculated with function provided by math, a library already available in Lua.
+
+## Normalization
 
 Normalization gives a normalized vector with the size of 1.
 

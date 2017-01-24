@@ -55,6 +55,45 @@ Norm assigns a strictly positive length or size to a given vector. Norm is calcu
 
 ![||V|| = square_root(x²+y²)](https://github.com/luanorlandi/Swift-Space-Battle/blob/master/wiki/norm.png)
 
-Normalization
+This can be made with simple function in Lua:
 
-![W = 1 / ||v||](https://github.com/luanorlandi/Swift-Space-Battle/blob/master/wiki/normalization.png)
+```lua
+function Vector:norm()
+	return math.sqrt((self.x)^2 + (self.y)^2, 2)
+end
+```
+
+Note that the square root is calculated with function provided by math, a library already available in Lua.
+
+Normalization gives a normalized vector with the size of 1.
+
+![W = V / ||V||](https://github.com/luanorlandi/Swift-Space-Battle/blob/master/wiki/normalization.png)
+
+The following function changes the vector to be normalized:
+
+```lua
+function Vector:normalize()
+	local norm = self:norm()
+	if norm ~= 0 then
+		self.x = self.x / norm
+		self.y = self.y / norm
+	end
+end
+```
+
+A vector with 0 in x and y can result in a null norm. So a division by 0 can occur. To avoid this, we check if norm is 0, if it is we don't need to alter the vector, it will be 0 in x and y.
+
+```lua
+speed = Vector:new(1, 1)
+speed:normalize() -- approximately 0.701
+```
+
+This might not look useful, but imagine this situation:
+
+When the user wants to move an object to the right, he press a key and the object receive a speed of 1 unit to the right. If he wants it to move up, the same thing happens with another key and a speed of 1 unit to top.
+
+Now, if the user press both these keys, the object should receive a speed of 1 unit in each those directions, right?
+
+Wrong! If this happens, the object will move faster than before, with a speed of approximately 1.4 units. The image below can better explain this situation:
+
+![Fail to load image :(](https://github.com/luanorlandi/Swift-Space-Battle/blob/master/wiki/vectorNormalization.png)

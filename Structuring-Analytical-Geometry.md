@@ -1,4 +1,4 @@
-This page will some concepts in the field of analytical geometry, and also how these concepts was structured in the code.
+This page will explain some concepts in the field of analytical geometry, and also how these concepts was structured in the code.
 
 # Vector
 

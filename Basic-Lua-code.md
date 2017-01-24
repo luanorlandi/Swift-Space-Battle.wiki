@@ -14,15 +14,15 @@ myVariable = 1 -- assign a value to the variable
 print(myVariable + 1) -- show to user the result of 1+1
 ```
 
-Note the text in gray, the use of -- indicate a comment. Comments are ignored when the program run.
+Note the text in gray. The use of -- indicates a comment. Comments are ignored when the program run.
 
-If we change the value in the variable, the value stored before will be lost from the variable. The word lost might be the best word at this level of abstraction.
+If we change the variable's value, the value stored before will be lost from the variable. The word lost might be the best word at this level of abstraction.
 
 A variable can store only type of value and a single one (one number or one string), unless it's a table.
 
 ## Table
 
-A table is a structure to hold more than value and more than type of value. See this example:
+A table is a structure to hold more than value and more than one type of value. See this example:
 
 ```lua
 myTable = {}

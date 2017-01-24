@@ -4,7 +4,7 @@ This page will some concepts in the field of analytical geometry, and also how t
 
 A vector indicates where a point is the space, in a reference to the origin (0, 0). As the game is 2D, it will have the x and y coordinates.
 
-latex vector
+![V = (x, y)](https://github.com/luanorlandi/Swift-Space-Battle/blob/master/wiki/vector.png)
 
 ## Creating vectors
 
@@ -53,6 +53,8 @@ speed:sum(acceleration) -- speed is now (1, 1)
 
 Norm assigns a strictly positive length or size to a given vector. Norm is calculated with the following formula:
 
-latex norm
+![||V|| = square_root(x²+y²)](https://github.com/luanorlandi/Swift-Space-Battle/blob/master/wiki/norm.png)
 
-Norma
+Normalization
+
+![W = 1 / ||v||](https://github.com/luanorlandi/Swift-Space-Battle/blob/master/wiki/normalization.png)

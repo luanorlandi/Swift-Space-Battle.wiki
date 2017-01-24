@@ -1,5 +1,9 @@
-[Introduction](https://github.com/luanorlandi/Swift-Space-Battle/wiki/First-things-first)
+[Introduction](https://github.com/luanorlandi/Swift-Space-Battle/wiki/)
 
-[Lua](https://github.com/luanorlandi/Swift-Space-Battle/wiki/Basic-Lua-code)
+[First things first](https://github.com/luanorlandi/Swift-Space-Battle/wiki/First-things-first)
 
-[Analytical Geometry](https://github.com/luanorlandi/Swift-Space-Battle/wiki/Structuring-Analytical-Geometry)
+[Programming in Lua](https://github.com/luanorlandi/Swift-Space-Battle/wiki/Programming-in-Lua)
+
+[Analytical Geometry: Movement](https://github.com/luanorlandi/Swift-Space-Battle/wiki/Analytical-Geometry:-Movement)
+
+[Analytical Geometry: Collision](https://github.com/luanorlandi/Swift-Space-Battle/wiki/Analytical-Geometry:-Collision)

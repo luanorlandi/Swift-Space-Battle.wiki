@@ -1,4 +1,4 @@
-[Introduction](https://github.com/luanorlandi/Swift-Space-Battle/wiki/)
+[Welcome](https://github.com/luanorlandi/Swift-Space-Battle/wiki/)
 
 [First things first](https://github.com/luanorlandi/Swift-Space-Battle/wiki/First-things-first)
 

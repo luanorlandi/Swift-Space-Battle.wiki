@@ -110,3 +110,71 @@ function Rectangle:intersection(b)
 	return false
 end
 ```
+
+# Improved Collision
+
+In some cases, just a rectangle for an entire object is enough for the collision. But the better is the precision, the better is the realism in collision.
+
+## Area
+
+To get more precision we can create an area by adding many rectangles to cover the object's shape, but by doing this we will rapidly increase the number of collisions to check. To avoid this problem, we can maintain the initial rectangle that contain all the lesser rectangles that gives precision.
+
+Now, we continue to check the collision with bigger rectangles, and only when a collision is found, we check the lesser rectangles. If none of those return a collision detection, then we discard the situation as a collision.
+
+## Creating areas
+
+The class Area will have the bigger rectangle as the area size, and the smaller rectangles in a table:
+
+```lua
+Area = {}
+Area.__index = Area
+
+function Area:new(size)
+	local A = {}
+	setmetatable(A, Area)
+	
+	-- copy the rectangle
+	A.size = Rectangle:new(Vector:new(0, 0), Vector:new(size.x, size.y))
+	A.hitbox = {}
+	
+	return A
+end
+
+-- add a rectangle to the area, inserting it in hitbox
+function Area:newRectangularArea(c, v)
+	local rectangle = Rectangle:new(c, v)
+	table.insert(self.hitbox, rectangle)
+end
+```
+
+## Collision of area with area
+
+```lua
+function Area:detectCollision(orientationA, posA, b, orientationB, posB)
+	-- self = area A
+	-- b = area B
+	-- orientation = if it is inverted
+
+	local sizeA = self.size:copy(orientationA, posA)
+	local sizeB = b.size:copy(orientationB, posB)
+	local intersection = false
+	
+	if sizeA:intersection(sizeB) then
+		local i = 1
+		while not intersection and i <= table.getn(self.hitbox) do
+			local rectangleA = self.hitbox[i]:copy(orientationA, posA)
+			
+			local j = 1
+			while not intersection and j <= table.getn(b.hitbox) do
+				local rectangleB = b.hitbox[j]:copy(orientationB, posB)
+				
+				intersection = rectangleA:intersection(rectangleB)
+				j = j + 1
+			end
+			i = i + 1
+		end
+	end
+	
+	return intersection
+end
+```

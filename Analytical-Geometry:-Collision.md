@@ -87,11 +87,11 @@ end
 
 To check a collision of a rectangle with another rectangle we first need 2 vertices of each rectangle, the top right (PA and PC) and bottom left (PB and PD).
 
-A idea is similar to the point collision. For the rectangle have intersection, it needs to be between the vertical edges (PA.x, PB.x) and horizontal edges (PA.y and PB.y). Look the image below:
+For the rectangle have intersection, the rightmost vertical edges (PA.x and PC.x) must be higher than the leftmost vertical edges (PB.x and PD.x). The same for horizontal with the top (PA.y and PC.y) and bottom edges (PB.y and PD.y). Look the image below:
 
 ![Fail to load image :(](https://github.com/luanorlandi/Swift-Space-Battle/blob/master/wiki/collisionRectangle.png)
 
-The code for this:
+The result in code for this is similar to the point collision:
 
 ```lua
 function Rectangle:intersection(b)

@@ -178,3 +178,5 @@ function Area:detectCollision(orientationA, posA, b, orientationB, posB)
 	return intersection
 end
 ```
+
+![Fail to load image :(](https://github.com/luanorlandi/Swift-Space-Battle/blob/master/wiki/collisionArea.png)

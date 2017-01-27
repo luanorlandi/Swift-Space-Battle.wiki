@@ -147,7 +147,13 @@ function Area:newRectangularArea(c, v)
 end
 ```
 
+The rectangles in hitbox table not just have a size in reference to their center, but also his center have reference to the Area center. This might look complex (and it is), but there is example below in this page that will better show this.
+
 ## Collision of area with area
+
+To detect a collision between areas we must first check if the bigger rectangle (size) have collision, if not, them none of the hit boxes would have collision, if size detect a collision, then we must check collision of all hit boxes.
+
+The more hit boxes the objects have, more precise will be the detection, but more calculations will be required.
 
 ```lua
 function Area:detectCollision(orientationA, posA, b, orientationB, posB)
@@ -155,17 +161,19 @@ function Area:detectCollision(orientationA, posA, b, orientationB, posB)
 	-- b = area B
 	-- orientation = if it is inverted
 
+	-- copy return a rectangle copy with the center in posA and orientationA
+	-- the center reference will be the origin
 	local sizeA = self.size:copy(orientationA, posA)
 	local sizeB = b.size:copy(orientationB, posB)
 	local intersection = false
 	
 	if sizeA:intersection(sizeB) then
 		local i = 1
-		while not intersection and i <= table.getn(self.hitbox) do
+		while not intersection and i <= #self.hitbox do
 			local rectangleA = self.hitbox[i]:copy(orientationA, posA)
 			
 			local j = 1
-			while not intersection and j <= table.getn(b.hitbox) do
+			while not intersection and j <= #b.hitbox do
 				local rectangleB = b.hitbox[j]:copy(orientationB, posB)
 				
 				intersection = rectangleA:intersection(rectangleB)
@@ -179,4 +187,37 @@ function Area:detectCollision(orientationA, posA, b, orientationB, posB)
 end
 ```
 
+Here is a example checking collision between 2 objects, which results false (note that if it was just the bigger rectangles, it would be a collision):
+
 ![Fail to load image :(](https://github.com/luanorlandi/Swift-Space-Battle/blob/master/wiki/collisionArea.png)
+
+```lua
+local posA = Vector:new(3, 3)
+local posB = Vector:new(7, 5)
+local orientation = Vector:new(0, 1)
+
+-- create the area
+local areaA = Area:new(Vector:new(3, 3))
+local areaB = Area:new(Vector:new(2, 2))
+
+-- create the smaller rectangles for areaA
+areaA:newRectangularArea(
+	Vector:new(0, 0),
+	Vector:new(3, 1))
+
+areaA:newRectangularArea(
+	Vector:new(0, 0),
+	Vector:new(1, 3))
+
+-- create the smaller rectangles for areaB
+areaB:newRectangularArea(
+	Vector:new(-1, 0),
+	Vector:new(1, 1))
+
+areaB:newRectangularArea(
+	Vector:new(1, 0),
+	Vector:new(1, 2))
+
+local collision = areaA:detectCollision(orientation, posA, areaB, orientation, posB)
+print(collision) -- false
+```

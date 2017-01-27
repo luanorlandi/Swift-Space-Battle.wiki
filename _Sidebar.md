@@ -7,3 +7,5 @@
 [Analytical Geometry: Movement](https://github.com/luanorlandi/Swift-Space-Battle/wiki/Analytical-Geometry:-Movement)
 
 [Analytical Geometry: Collision](https://github.com/luanorlandi/Swift-Space-Battle/wiki/Analytical-Geometry:-Collision)
+
+[Applying Analytical Geometry](https://github.com/luanorlandi/Swift-Space-Battle/wiki/Applying-Analytical-Geometry)

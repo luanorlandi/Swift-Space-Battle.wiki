@@ -1,4 +1,4 @@
-This is the final page. All analytical geometry concepts has been covered, from now  we will apply them in the game.
+This is the final page. All analytical geometry concepts has been covered, from now we will apply them in the game.
 
 Some of the code show here will not be the same in the game, details that may increase complexity and difficulty to understand what is happening.
 
@@ -57,3 +57,83 @@ On the last lines, we set ship's position with a sum of vectors. The ship will m
 The vector position is just a object's class we have given to the game. The engine will move the ship, which is a sprite in the screen, by setting it's location, with setLoc() function.
 
 # Collision
+
+Collisions has already been well explained. Here you will see examples of use in the game: the hit boxes of the player's ship and laser shot collision detection.
+
+## Hit box
+
+![Fail to load image :(](https://github.com/luanorlandi/Swift-Space-Battle/blob/master/wiki/shipArea.png)
+
+The player's hit boxes above are created in this code:
+
+```lua
+local deckSize = Vector:new(60 * window.scale, 60 * window.scale)
+
+Player = {}
+Player.__index = Player
+
+function Player:new(pos)
+	local P = {}
+	setmetatable(P, Player)
+	
+	P.pos = pos
+
+	P.area.size = Rectangle:new(
+		Vector:new(0, 0), deckSize)
+
+	P.area:newRectangularArea(
+		Vector:new(0, 0),
+		Vector:new(0.2 * deckSize.x, 1.0 * deckSize.y))
+
+	P.area:newRectangularArea(
+		Vector:new(0, -0.4 * deckSize.y),
+		Vector:new(0.8 * deckSize.x, 0.2 * deckSize.y))
+
+	return P
+end
+```
+
+The deckSize is a vector of the sprite size (deck is a texture loaded in the memory).
+
+From the image, we see that, for example, the ship has a hit box of the same height of the deck, but 20% (0.2) of the width. This rectangle has the same center of the bigger rectangle, so create it (0, 0) in the center and (0.2 * deckSize.x, 1.0 * deckSize.y) in size (the top right vector). The other hitbox is also added in the same way, with different values.
+
+## Collision detection
+
+The function below receives all shots and ships in tables. Checking all collisions, it will damage ships in contact with a shot and destroying the shot if it hit a target, to avoid that it moves through the ship.
+
+```lua
+function shotsCheckCollision(shots, ship)
+	local s = 1
+	local hit = false
+	
+	while s <= #shots and not hit do
+		local shot = shots[s]
+		
+		-- ship.aim indicates the orientation
+		if shot.area:detectCollision(
+			Vector:new(0, 1), shot.pos,
+			ship.area, ship.aim, ship.pos) then
+			
+			hit = true
+			ship:damaged(shot.dmg) -- apply shot damage to ship's hit points
+			
+			-- the shot is removed from the screen and table,
+			-- to avoid that it can it another target again
+			Shot.destroy(shot)
+			table.remove(shots, s)
+		else
+			-- this shot has no collision with any ship
+			-- move to the next shot
+			s = s + 1
+		end
+	end
+end
+```
+
+A shot can hit one target only in this function. While it hasn't hit a target, search one in the ship's table.
+
+***
+
+The wiki ends here. I hope you could learned something about the game, math, programming or anything with this wiki.
+
+Feel free to contact me and give suggestion if you would like: [orlandi.luan@gmail.com](mailto:orlandi.luan@gmail.com)

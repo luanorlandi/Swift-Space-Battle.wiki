@@ -187,7 +187,7 @@ function Area:detectCollision(orientationA, posA, b, orientationB, posB)
 end
 ```
 
-Here is a example checking collision between 2 objects, which results false (note that if it was just the bigger rectangles, it would be a collision):
+Here is an example checking collision between 2 objects, which results false (note that if it was just the bigger rectangles, it would be a collision):
 
 ![Fail to load image :(](https://github.com/luanorlandi/Swift-Space-Battle/blob/master/wiki/collisionArea.png)
 

@@ -1,0 +1,1 @@
+This is the final page. All analytical geometry concepts has been covered, from now the we will apply them in the game.

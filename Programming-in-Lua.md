@@ -96,6 +96,113 @@ while --[[some condition here]] do
 end
 ```
 
+An simple example that counts from 10 to 1:
+
+```lua
+i = 10
+
+while i > 0 do
+	print(i)
+	i = i - 1 -- decrease i value
+end
+```
+
+A more common example, that show all elements in a table:
+
+```lua
+i = 1
+
+while i <= #myTable do
+	print(myTable[i]) -- show the element in myTable on index i
+	i = i + 1 -- increase i value
+end
+```
+
 # Function
 
+Another way to avoid repeating code is creating functions:
+
+```lua
+function --[[function name here]](--[[function arguments (optional)]])
+	-- function code
+	return -- optional
+end
+```
+
+We already used a function, print() is a function that is already available in Lua, but we can create our functions too. Here is an example of a function that sum 2 numbers:
+
+```lua
+function sum(a, b)
+	c = a + b
+
+	return c
+end
+
+-- after the function is defined, we can call it
+result = sum(1, 2)
+print(result) -- 3
+```
+
+If we printed  the value in c, instead of result, it would also print 3. This happens because all variables created are global by default. It is common to maintain what is inside a function, without been global.
+
+```lua
+function sum(a, b)
+	local c = a + b
+
+	return c
+end
+
+-- after the function is defined, we can call it
+result = sum(1, 2) -- result is still global
+print(c) -- nil
+```
+
 # Class
+
+A class is a table, it has values of different types. 
+
+To define a class, we need a constructor. The constructor is a function class (method) that returns the table with a object of that class (this is called a instance of a class).
+
+```lua
+MyAwesomeClass = {}
+MyAwesomeClass.__index = MyAwesomeClass -- define the class
+
+function MyAwesomeClass:new() -- constructor function
+	local M = {} -- create a empty table
+	setmetatable(M, MyAwesomeClass) -- define that the object is of this class
+
+	M.attributte1 = 10
+	M.attributte2 = "hello"
+	M.attributte3 = 1.5
+
+	return M -- return the object created
+end
+```
+
+With the class defined, calling the constructor will give a object of that class:
+
+```lua
+obj1 = MyAwesomeClass:new()
+obj2 = MyAwesomeClass:new()
+obj2.attributte2 = "world" -- change the attribute
+
+print(obj1.attribute1) -- 10
+print(obj1.attribute2) -- "hello"
+print(obj2.attribute2) -- "world"
+
+```
+
+We can create other methods too. Methods are only available to objects of that class.
+
+```lua
+function MyAwesomeClass:sum(a, b)
+	return a + b + attribute1
+end
+
+obj1 = MyAwesomeClass:new()
+result = obj1:sum(5, 15)
+print(result) -- 30
+```
+
+***
+There is much more in Lua, but this is what is necessary to know. You can learn more about Lua [Lua](https://www.lua.org/start.html).

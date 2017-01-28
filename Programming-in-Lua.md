@@ -85,3 +85,17 @@ end
 ```
 
 The ELSE structure is optional, we may not need it always.
+
+# Repetition structure
+
+To avoid repeating code, we use a repetition structure. Is just like a IF condition, but we run the code again until the condition is false.
+
+```lua
+while --[[some condition here]] do
+	-- repeat this code
+end
+```
+
+# Function
+
+# Class

@@ -54,7 +54,7 @@ local B = Rectangle:new(Vector:new(1, -2), size)
 
 Object collision in games is never calculated with the real object shape, this would result in a bad performance, because a user device can't handle so much calculations.
 
-A very well know solution for this is use invisible objects handle the collision. This object have a much simple shape, like circles, triangles or rectangles.
+A very well know solution for this is use invisible objects to handle the collision. This object have a much simple shape, like circles, triangles or rectangles.
 
 Here we use rectangles. A collision can happen with a point or another rectangle.
 
@@ -62,7 +62,7 @@ Here we use rectangles. A collision can happen with a point or another rectangle
 
 To check a collision of a point with a rectangle we first need 2 vertices of the rectangle, the top right (PA) and bottom left (PB).
 
-For the point be inside, it needs to be between the vertical edges (PA.x, PB.x) and horizontal edges (PA.y and PB.y). Look the image below:
+For the point to be inside, it needs to be between the vertical edges (PA.x, PB.x) and horizontal edges (PA.y and PB.y). Look the image below:
 
 ![Fail to load image :(](https://github.com/luanorlandi/Swift-Space-Battle/blob/master/wiki/collisionPoint.png)
 

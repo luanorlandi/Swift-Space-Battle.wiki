@@ -134,6 +134,6 @@ A shot can hit one target only in this function. While it hasn't hit a target, s
 
 ***
 
-The wiki ends here. I hope you could learned something about the game, math, programming or anything with this wiki.
+The wiki ends here. I hope you could learn something about the game, math, programming or anything with this wiki.
 
 Feel free to contact me and give suggestion if you like: [orlandi.luan@gmail.com](mailto:orlandi.luan@gmail.com)

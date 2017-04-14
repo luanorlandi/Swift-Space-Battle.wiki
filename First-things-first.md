@@ -9,14 +9,14 @@ MOAI is based only in programming (differently from [Unreal](https://www.unreale
 
 In this wiki you will see many code in Lua. You can also see the whole code of the game [here](https://github.com/luanorlandi/Swift-Space-Battle/tree/master/src).
 
-#Requirements
+# Requirements
 
 This wiki is written in the best way possible so that anyone interested can understand everything. Even though, knowledge in math and programming may be useful or required to comprehend some subjects.
 
-#Main objective
+# Main objective
 
 The main objective is show the concepts of analytical geometry applied in the game. However, you may learn other things about the tools, programming or game development.
 
-#Contact developer
+# Contact developer
 
 If you have any question or suggestion, please contact the developer: [orlandi.luan@gmail.com](mailto:orlandi.luan@gmail.com).

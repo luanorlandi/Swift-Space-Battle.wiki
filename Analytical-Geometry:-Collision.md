@@ -68,7 +68,7 @@ For the point to be inside, it needs to be between the vertical edges (PA.x, PB.
 
 The code for this:
 
-````lua
+```lua
 function Rectangle:pointInside(p)
 	local PA = Vector:new(self.center.x + self.size.x, self.center.y + self.size.y)
 	local PB = Vector:new(self.center.x - self.size.x, self.center.y - self.size.y)

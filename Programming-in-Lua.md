@@ -10,7 +10,7 @@ You can try Lua without downloading anything, checkout the [demo](https://www.lu
 
 To store data in memory we use variables. A Variable can contain anything: number, string (text), image... See the example below:
 
-````lua
+```lua
 myVariable = 1 -- assign a number value to the variable
 
 print(myVariable + 1) -- show to user the result of 1+1

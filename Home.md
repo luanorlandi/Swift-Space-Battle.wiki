@@ -1,6 +1,6 @@
 ![](https://github.com/luanorlandi/Swift-Space-Battle/blob/master/src/texture/logo/title.png)
 
-#Welcome to the Swift Space Battle wiki!
+# Welcome to the Swift Space Battle wiki!
 
 Swift Space Battle it's part of the project Analytical geometry through games (2013-2014).
 
